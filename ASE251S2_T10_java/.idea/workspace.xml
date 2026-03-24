@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="b284d268-9e8e-497b-8d88-cbaf82b49c25" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/../Reclamos/pom.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Reclamos/src/main/java/vallegrande/edu/pe/controller/HackatonController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Reclamos/src/main/java/vallegrande/edu/pe/controller/Login.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Reclamos/src/main/java/vallegrande/edu/pe/controller/LoginController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Reclamos/src/main/java/vallegrande/edu/pe/database/Conexion.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Reclamos/src/main/java/vallegrande/edu/pe/model/HackatonUsuarios.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Reclamos/src/main/java/vallegrande/edu/pe/service/HackatonDAO.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Reclamos/src/main/java/vallegrande/edu/pe/view/AppLauncher.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Reclamos/src/main/java/vallegrande/edu/pe/view/FrMHackaton.java" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Class" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/.." />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;customColor&quot;: &quot;&quot;,
+  &quot;associatedIndex&quot;: 3
+}</component>
+  <component name="ProjectId" id="36DKHoeDviWyu3jKCHP94cvHraE" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Application.AppLauncher.executor&quot;: &quot;Run&quot;,
+    &quot;Application.AppLauncherUsuarios.executor&quot;: &quot;Run&quot;,
+    &quot;Application.FrmReclamo.executor&quot;: &quot;Run&quot;,
+    &quot;Application.LoginFrame.executor&quot;: &quot;Run&quot;,
+    &quot;Application.MenuPrincipal.executor&quot;: &quot;Run&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/gustavo/OneDrive/Desktop/ASE251S2_T10_java&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  }
+}</component>
+  <component name="RunManager">
+    <configuration default="true" type="JetRunConfigurationType">
+      <module name="ASE251S2_T10_java" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration default="true" type="KotlinStandaloneScriptRunConfigurationType">
+      <module name="ASE251S2_T10_java" />
+      <option name="filePath" />
+      <method v="2" />
+    </configuration>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-9823dce3aa75-fbdcb00ec9e3-intellij.indexing.shared.core-IU-251.27812.49" />
+        <option value="bundled-js-predefined-d6986cc7102b-09060db00ec0-JavaScript-IU-251.27812.49" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="b284d268-9e8e-497b-8d88-cbaf82b49c25" name="Changes" comment="" />
+      <created>1764535618169</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1764535618169</updated>
+      <workItem from="1764535619834" duration="10441000" />
+      <workItem from="1764569074914" duration="53000" />
+      <workItem from="1764569156705" duration="50000" />
+      <workItem from="1764575941591" duration="208000" />
+      <workItem from="1764576775650" duration="159000" />
+      <workItem from="1764577033432" duration="16000" />
+      <workItem from="1765222636147" duration="1083000" />
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/src/main/java/vallegrade/edu/pe/model/ReclamoDAO.java</url>
+          <line>11</line>
+          <option name="timeStamp" value="1" />
+        </line-breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
+  </component>
+</project>
