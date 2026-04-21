@@ -1,0 +1,59 @@
+<div class="page-wrapper">
+  <div class="main-container">
+    <h1 class="main-title">Gestión de Recetas de Cocina</h1>
+
+    <div class="card-pink">
+      <h3 class="form-title">{{ editando ? 'Modificar Receta' : 'Nueva Receta' }}</h3>
+      
+      <div class="input-group">
+        <label>Nombre del Plato</label>
+        <input type="text" [(ngModel)]="recetaActual.nombre" placeholder="Escribe aquí...">
+      </div>
+
+      <div class="input-group">
+        <label>Ingredientes</label>
+        <input type="text" [(ngModel)]="recetaActual.ingredientes" placeholder="Escribe aquí...">
+      </div>
+
+      <div class="input-group">
+        <label>Tiempo de preparación</label>
+        <input type="text" [(ngModel)]="recetaActual.tiempo" placeholder="Escribe aquí...">
+      </div>
+
+      <div class="actions">
+        <button class="btn-main" (click)="guardarReceta()">
+          {{ editando ? 'Guardar Cambios' : 'Añadir Receta' }}
+        </button>
+        <button class="btn-cancel" (click)="limpiarFormulario()" *ngIf="editando">Cancelar</button>
+      </div>
+    </div>
+
+    <div class="table-section" *ngIf="listaRecetas.length > 0; else sinDatos">
+      <table class="custom-table">
+        <thead>
+          <tr>
+            <th>Nombre</th>
+            <th>Ingredientes</th>
+            <th>Tiempo</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let r of listaRecetas">
+            <td>{{ r.nombre }}</td>
+            <td>{{ r.ingredientes }}</td>
+            <td>{{ r.tiempo }}</td>
+            <td class="table-btns">
+              <button class="btn-edit" (click)="seleccionarParaEditar(r)">Editar</button>
+              <button class="btn-delete" (click)="eliminarReceta(r.id)">Eliminar</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <ng-template #sinDatos>
+      <p class="empty-msg">No hay recetas guardadas aún ✨</p>
+    </ng-template>
+  </div>
+</div>
