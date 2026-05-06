@@ -1,0 +1,12 @@
+<div class="form-card">
+  <h3>{{ form.value.idProducto ? 'Editar Producto' : 'Nuevo Producto' }}</h3>
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" class="form-grid">
+    <input formControlName="nombre" placeholder="Nombre del producto">
+    <input formControlName="codigoBarrasSku" placeholder="Código SKU">
+    <input formControlName="precioUnitario" type="number" placeholder="Precio ($)">
+    
+    <button type="submit" [disabled]="form.invalid" class="btn-save">
+      {{ form.value.idProducto ? 'Actualizar' : 'Guardar' }}
+    </button>
+  </form>
+</div>

@@ -1,0 +1,118 @@
+<!-- Overlay -->
+<div class="modal-overlay" (click)="cancelar()"></div>
+
+<!-- Modal -->
+<div class="modal" role="dialog" aria-modal="true">
+
+  <div class="modal__header">
+    <h3 class="modal__title">
+      <span class="material-symbols-outlined">{{ esEdicion ? 'edit' : 'add_circle' }}</span>
+      {{ esEdicion ? 'Editar Almacén' : 'Nuevo Almacén' }}
+    </h3>
+    <button class="modal__close" (click)="cancelar()" aria-label="Cerrar">
+      <span class="material-symbols-outlined">close</span>
+    </button>
+  </div>
+
+  <div class="modal__body">
+
+    @if (errorMsg()) {
+      <div class="form-error-banner">
+        <span class="material-symbols-outlined">error</span>
+        {{ errorMsg() }}
+      </div>
+    }
+
+    <div class="form-grid">
+
+      <!-- Nombre -->
+      <div class="form-field form-field--full">
+        <label class="form-label" for="name">Nombre del Almacén *</label>
+        <input
+          id="name"
+          class="form-input"
+          type="text"
+          [(ngModel)]="form.name"
+          placeholder="Ej: Almacén Central Norte"
+          required>
+      </div>
+
+      <!-- Ubicación -->
+      <div class="form-field form-field--full">
+        <label class="form-label" for="location">Ubicación *</label>
+        <input
+          id="location"
+          class="form-input"
+          type="text"
+          [(ngModel)]="form.location"
+          placeholder="Ej: Sector 4, Ruta 12, Mendoza"
+          required>
+      </div>
+
+      <!-- Capacidad -->
+      <div class="form-field">
+        <label class="form-label" for="capacity">Capacidad (m²)</label>
+        <input
+          id="capacity"
+          class="form-input"
+          type="number"
+          [(ngModel)]="form.capacity"
+          min="0"
+          step="0.01"
+          placeholder="0.00">
+      </div>
+
+      <!-- Racks -->
+      <div class="form-field">
+        <label class="form-label" for="rackCount">Cantidad de Racks</label>
+        <input
+          id="rackCount"
+          class="form-input"
+          type="number"
+          [(ngModel)]="form.rackCount"
+          min="0"
+          placeholder="0">
+      </div>
+
+      <!-- Teléfono -->
+      <div class="form-field form-field--full">
+        <label class="form-label" for="contactPhone">Teléfono de Contacto</label>
+        <input
+          id="contactPhone"
+          class="form-input"
+          type="tel"
+          [(ngModel)]="form.contactPhone"
+          placeholder="+54 261 000-0000">
+      </div>
+
+      <!-- Refrigerado -->
+      <div class="form-field form-field--full">
+        <label class="form-label form-label--checkbox">
+          <input
+            type="checkbox"
+            class="form-checkbox"
+            [(ngModel)]="form.isRefrigerated">
+          <span class="material-symbols-outlined form-checkbox-icon">ac_unit</span>
+          Almacén refrigerado / con control de temperatura
+        </label>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="modal__footer">
+    <button class="btn-secondary" (click)="cancelar()" [disabled]="guardando()">
+      Cancelar
+    </button>
+    <button class="btn-primary" (click)="guardar()" [disabled]="guardando()">
+      @if (guardando()) {
+        <span class="material-symbols-outlined btn-spinner">progress_activity</span>
+        Guardando...
+      } @else {
+        <span class="material-symbols-outlined">save</span>
+        {{ esEdicion ? 'Guardar Cambios' : 'Crear Almacén' }}
+      }
+    </button>
+  </div>
+
+</div>

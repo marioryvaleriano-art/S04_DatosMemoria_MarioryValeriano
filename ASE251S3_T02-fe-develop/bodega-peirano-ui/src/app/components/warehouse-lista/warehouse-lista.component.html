@@ -1,0 +1,76 @@
+<div class="container">
+  <div style="margin-bottom: 20px;">
+    <button class="btn" style="background-color: #6c757d; color: white;" routerLink="/productos">Volver a Productos</button>
+  </div>
+  <h2>Lista de Almacenes</h2>
+  <button class="btn btn-primary" (click)="openForm()">Nuevo Almacén</button>
+
+  <table class="table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Ubicación</th>
+        <th>Capacidad</th>
+        <th>Racks</th>
+        <th>Refrigerado</th>
+        <th>Teléfono</th>
+        <th>Estado</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let w of warehouses">
+        <td>{{ w.idWarehouse }}</td>
+        <td>{{ w.name }}</td>
+        <td>{{ w.location }}</td>
+        <td>{{ w.capacity }}</td>
+        <td>{{ w.rackCount }}</td>
+        <td>{{ w.isRefrigerated ? 'Sí' : 'No' }}</td>
+        <td>{{ w.contactPhone }}</td>
+        <td>{{ w.status === 'A' ? 'Activo' : 'Inactivo' }}</td>
+        <td>
+          <button class="btn btn-warning" (click)="editWarehouse(w)">Editar</button>
+          <button *ngIf="w.status === 'A'" class="btn btn-danger" (click)="deleteWarehouse(w.idWarehouse!)">Eliminar</button>
+          <button *ngIf="w.status !== 'A'" class="btn btn-success" (click)="restoreWarehouse(w.idWarehouse!)">Restaurar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div *ngIf="showForm" class="modal">
+    <div class="modal-content">
+      <h3>{{ isEditing ? 'Editar' : 'Nuevo' }} Almacén</h3>
+      <form (ngSubmit)="saveWarehouse()">
+        <div>
+          <label>Nombre:</label>
+          <input type="text" [(ngModel)]="warehouse.name" name="name" required>
+        </div>
+        <div>
+          <label>Ubicación:</label>
+          <input type="text" [(ngModel)]="warehouse.location" name="location" required>
+        </div>
+        <div>
+          <label>Capacidad:</label>
+          <input type="number" [(ngModel)]="warehouse.capacity" name="capacity" required>
+        </div>
+        <div>
+          <label>Cantidad de Racks:</label>
+          <input type="number" [(ngModel)]="warehouse.rackCount" name="rackCount" required>
+        </div>
+        <div>
+          <label>¿Refrigerado?</label>
+          <input type="checkbox" [(ngModel)]="warehouse.isRefrigerated" name="isRefrigerated">
+        </div>
+        <div>
+          <label>Teléfono:</label>
+          <input type="text" [(ngModel)]="warehouse.contactPhone" name="contactPhone" required>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Guardar</button>
+          <button type="button" class="btn" (click)="cancelForm()">Cancelar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

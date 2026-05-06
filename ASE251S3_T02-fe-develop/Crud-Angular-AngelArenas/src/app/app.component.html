@@ -1,0 +1,49 @@
+<div class="admin-layout">
+
+  <header class="admin-header">
+    <div class="header-brand">
+      <span class="header-icon">&#9965;</span>
+      <h1>Gestión de Usuarios</h1>
+    </div>
+    <div class="header-meta">
+      <span class="stat-pill">{{ usuariosActivos.length }} activos</span>
+      <span class="stat-pill warn" *ngIf="usuariosEliminados.length > 0">
+        {{ usuariosEliminados.length }} en papelera
+      </span>
+    </div>
+  </header>
+
+  <div class="toast-success" *ngIf="mensajeExito">
+    <span>&#10003;</span> {{ mensajeExito }}
+  </div>
+
+  <div class="toast-error" *ngIf="errorGlobal">
+    <span>&#9888; {{ errorGlobal }}</span>
+    <button class="btn-close-error" (click)="cerrarError()">&#10005;</button>
+  </div>
+
+  <app-usuario-formulario
+    *ngIf="mostrarFormulario"
+    [usuarioEditar]="usuarioAEditar"
+    [cargando]="cargandoFormulario"
+    (guardar)="onGuardar($event)"
+    (cancelar)="onCancelar()"
+  ></app-usuario-formulario>
+
+  <app-usuario-lista
+    [usuarios]="usuariosActivos"
+    [usuarioSeleccionadoId]="usuarioAEditar?.id ?? null"
+    [cargando]="cargandoLista"
+    [error]="errorGlobal"
+    (nuevo)="onNuevo()"
+    (editar)="onEditar($event)"
+    (eliminar)="onEliminar($event)"
+  ></app-usuario-lista>
+
+  <app-usuario-papelera
+    [usuarios]="usuariosEliminados"
+    [cargando]="cargandoLista"
+    (restaurar)="onRestaurar($event)"
+  ></app-usuario-papelera>
+
+</div>

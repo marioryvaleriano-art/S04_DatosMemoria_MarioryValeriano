@@ -1,0 +1,84 @@
+<!-- usuario-formulario.component.html -->
+
+<div class="form-card">
+
+  <div class="form-header">
+    <h2>{{ modoEditar ? 'Editar Usuario' : 'Nuevo Usuario' }}</h2>
+    <span class="form-badge" *ngIf="modoEditar">
+      ID #{{ usuarioEditar!.id }}
+    </span>
+  </div>
+
+  <!-- Nombre Completo -->
+  <div class="form-group" [class.has-error]="errores.nombreCompleto">
+    <label for="nombreCompleto">Nombre completo</label>
+    <input
+      id="nombreCompleto"
+      type="text"
+      placeholder="Ej: Ana García López"
+      [(ngModel)]="formulario.nombreCompleto"
+      (ngModelChange)="limpiarError('nombreCompleto')"
+      [disabled]="cargando"
+    />
+    <span class="error-msg" *ngIf="errores.nombreCompleto">{{ errores.nombreCompleto }}</span>
+  </div>
+
+  <!-- Email -->
+  <div class="form-group" [class.has-error]="errores.email">
+    <label for="email">Correo electrónico</label>
+    <input
+      id="email"
+      type="email"
+      placeholder="Ej: ana@correo.com"
+      [(ngModel)]="formulario.email"
+      (ngModelChange)="limpiarError('email')"
+      [disabled]="cargando"
+    />
+    <span class="error-msg" *ngIf="errores.email">{{ errores.email }}</span>
+  </div>
+
+  <!-- Fila: Teléfono + Fecha Nacimiento -->
+  <div class="form-row">
+
+    <!-- Teléfono (opcional) -->
+    <div class="form-group">
+      <label for="telefono">
+        Teléfono
+        <span class="label-opcional">(opcional)</span>
+      </label>
+      <input
+        id="telefono"
+        type="tel"
+        placeholder="Ej: +51 999 888 777"
+        [(ngModel)]="formulario.telefono"
+        [disabled]="cargando"
+      />
+    </div>
+
+    <!-- Fecha de Nacimiento -->
+    <div class="form-group" [class.has-error]="errores.fechaNacimiento">
+      <label for="fechaNacimiento">Fecha de nacimiento</label>
+      <input
+        id="fechaNacimiento"
+        type="date"
+        [(ngModel)]="formulario.fechaNacimiento"
+        (ngModelChange)="limpiarError('fechaNacimiento')"
+        [disabled]="cargando"
+      />
+      <span class="error-msg" *ngIf="errores.fechaNacimiento">{{ errores.fechaNacimiento }}</span>
+    </div>
+
+  </div>
+
+  <!-- Botones -->
+  <div class="form-actions">
+    <button class="btn-secondary" (click)="onCancelar()" [disabled]="cargando">
+      Cancelar
+    </button>
+    <button class="btn-primary" (click)="onGuardar()" [disabled]="cargando">
+      <span *ngIf="cargando" class="spinner"></span>
+      {{ cargando ? 'Guardando...' : (modoEditar ? 'Guardar Cambios' : 'Crear Usuario') }}
+    </button>
+  </div>
+
+</div>

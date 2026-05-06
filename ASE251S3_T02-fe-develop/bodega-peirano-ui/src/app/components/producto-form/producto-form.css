@@ -1,0 +1,6 @@
+.form-card { background: #ffffff; padding: 20px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); margin-bottom: 25px; }
+.form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; align-items: end; }
+input { padding: 10px; border: 1px solid #ced4da; border-radius: 6px; font-size: 14px; }
+.btn-save { background: #0d6efd; color: white; border: none; padding: 10px; border-radius: 6px; font-weight: bold; cursor: pointer; }
+.btn-save:hover { background: #0b5ed7; }
+h3 { margin-top: 0; color: #333; }

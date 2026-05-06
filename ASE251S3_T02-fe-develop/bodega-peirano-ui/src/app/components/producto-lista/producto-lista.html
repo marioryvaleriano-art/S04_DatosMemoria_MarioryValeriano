@@ -1,0 +1,29 @@
+<div class="header-container">
+  <h2>Inventario - Bodega Peirano</h2>
+  <button class="btn-listar" (click)="listar()">Listar</button>
+</div>
+
+<table>
+  <thead>
+    <tr>
+      <th>Nombre</th>
+      <th>SKU</th>
+      <th>Precio</th>
+      <th>Estado</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let p of productos">
+      <td>{{p.nombre}}</td>
+      <td>{{p.codigoBarrasSku}}</td>
+      <td>{{p.precioUnitario | currency:'USD'}}</td>
+      <td>{{p.estado ? 'Activo' : 'Inactivo'}}</td>
+      <td class="actions">
+        <button class="btn-edit" (click)="editar(p)">Editar</button>
+        <button *ngIf="p.estado" class="btn-del" (click)="eliminar(p.idProducto!)">Eliminar</button>
+        <button *ngIf="!p.estado" class="btn-res" (click)="restaurar(p.idProducto!)">Restaurar</button>
+      </td>
+    </tr>
+  </tbody>
+</table>

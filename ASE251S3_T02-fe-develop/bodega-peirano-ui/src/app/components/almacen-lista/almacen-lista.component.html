@@ -1,0 +1,224 @@
+@if (mostrarForm()) {
+  <app-almacen-form
+    [almacenEditar]="almacenEditar()"
+    (cerrar)="cerrarForm()">
+  </app-almacen-form>
+}
+
+<div class="page">
+
+  <!-- Header -->
+  <div class="page__header">
+    <div>
+      <nav class="breadcrumb">
+        <span>Admin</span>
+        <span class="material-symbols-outlined breadcrumb__sep">chevron_right</span>
+        <span class="breadcrumb__active">Gestión de Inventario</span>
+      </nav>
+      <h2 class="page__title">Gestión de Inventario - Almacenes</h2>
+    </div>
+    <button class="btn-primary" (click)="abrirFormNuevo()">
+      <span class="material-symbols-outlined">add</span>
+      Nuevo Almacén
+    </button>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats-grid">
+    <div class="stat-card stat-card--red">
+      <div class="stat-card__icon">
+        <span class="material-symbols-outlined">warehouse</span>
+      </div>
+      <div>
+        <p class="stat-card__label">Total Almacenes</p>
+        <p class="stat-card__value">{{ almacenService.totalAlmacenes() }}</p>
+      </div>
+    </div>
+    <div class="stat-card stat-card--green">
+      <div class="stat-card__icon">
+        <span class="material-symbols-outlined">check_circle</span>
+      </div>
+      <div>
+        <p class="stat-card__label">Activos</p>
+        <p class="stat-card__value">{{ almacenService.activos() }}</p>
+      </div>
+    </div>
+    <div class="stat-card stat-card--blue">
+      <div class="stat-card__icon">
+        <span class="material-symbols-outlined">ac_unit</span>
+      </div>
+      <div>
+        <p class="stat-card__label">Refrigerados</p>
+        <p class="stat-card__value">{{ almacenService.refrigerados() }}</p>
+      </div>
+    </div>
+    <div class="stat-card stat-card--gray">
+      <div class="stat-card__icon">
+        <span class="material-symbols-outlined">square_foot</span>
+      </div>
+      <div>
+        <p class="stat-card__label">Capacidad Total</p>
+        <p class="stat-card__value">{{ almacenService.capacidadTotal().toLocaleString('es-AR') }} m²</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading -->
+  @if (almacenService.cargando()) {
+    <div class="state-msg">
+      <span class="material-symbols-outlined">hourglass_top</span>
+      Cargando almacenes...
+    </div>
+  }
+
+  <!-- Error -->
+  @if (almacenService.error()) {
+    <div class="state-msg state-msg--error">
+      <span class="material-symbols-outlined">error</span>
+      {{ almacenService.error() }}
+    </div>
+  }
+
+  <!-- Table Card -->
+  <div class="table-card">
+
+    <!-- Toolbar -->
+    <div class="table-toolbar">
+      <h3 class="table-toolbar__title">Listado de Instalaciones</h3>
+      <div class="toolbar-right">
+        <div class="filter-group">
+          @for (f of filtros; track f) {
+            <button
+              class="filter-btn"
+              [class.filter-btn--active]="filtroEstado() === f"
+              (click)="setFiltro(f)">
+              {{ f }}
+            </button>
+          }
+        </div>
+        <div class="toolbar-actions">
+          <button class="icon-btn" title="Filtrar">
+            <span class="material-symbols-outlined">filter_list</span>
+          </button>
+          <button class="icon-btn" title="Exportar">
+            <span class="material-symbols-outlined">download</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Table -->
+    <div class="table-wrapper">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>ID Almacén</th>
+            <th>Nombre</th>
+            <th>Ubicación</th>
+            <th>Capacidad</th>
+            <th>Racks</th>
+            <th>Teléfono</th>
+            <th class="th--center">Refrigerado</th>
+            <th>Estado</th>
+            <th class="th--right">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (a of almacenesPagina(); track a.idWarehouse) {
+            <tr class="data-row">
+              <td class="td--id">{{ formatId(a.idWarehouse) }}</td>
+              <td>
+                <p class="td--name">{{ a.name }}</p>
+              </td>
+              <td class="td--muted">{{ a.location }}</td>
+              <td class="td--capacity">{{ formatCapacidad(a.capacity) }} m²</td>
+              <td class="td--muted">{{ a.rackCount }}</td>
+              <td class="td--mono td--muted">{{ a.contactPhone }}</td>
+              <td class="td--center">
+                @if (a.isRefrigerated) {
+                  <span
+                    class="material-symbols-outlined icon--cold"
+                    style="font-variation-settings: 'FILL' 1;">
+                    ac_unit
+                  </span>
+                } @else {
+                  <span class="material-symbols-outlined icon--none">block</span>
+                }
+              </td>
+              <td>
+                <span class="badge" [ngClass]="estadoBadgeClass(a.status)">
+                  {{ estadoAlmacenLabel(a.status) }}
+                </span>
+              </td>
+              <td class="td--right">
+                <div class="row-actions">
+                  <button
+                    class="row-btn row-btn--edit"
+                    (click)="abrirFormEditar(a)"
+                    title="Editar">
+                    <span class="material-symbols-outlined">edit</span>
+                  </button>
+                  @if (a.status === 'I') {
+                    <button
+                      class="row-btn row-btn--restore"
+                      (click)="restaurar(a.idWarehouse)"
+                      title="Restaurar">
+                      <span class="material-symbols-outlined">restore</span>
+                    </button>
+                  } @else {
+                    <button
+                      class="row-btn row-btn--delete"
+                      (click)="eliminar(a.idWarehouse)"
+                      title="Desactivar">
+                      <span class="material-symbols-outlined">delete</span>
+                    </button>
+                  }
+                </div>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="9" class="td--empty">
+                <span class="material-symbols-outlined" style="font-size:40px;display:block;margin-bottom:8px;">
+                  warehouse
+                </span>
+                No se encontraron almacenes con ese filtro.
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Pagination -->
+    <div class="pagination">
+      <p class="pagination__info">
+        Mostrando {{ (paginaActual() - 1) * porPagina + 1 }} a {{ mostrandoHasta() }}
+        de {{ almacenesFiltrados().length }} almacenes registrados
+      </p>
+      <div class="pagination__controls">
+        <button
+          class="page-btn"
+          (click)="setPagina(paginaActual() - 1)"
+          [disabled]="paginaActual() === 1">
+          Anterior
+        </button>
+        @for (p of paginasArray(); track p) {
+          <button
+            class="page-btn"
+            [class.page-btn--active]="paginaActual() === p"
+            (click)="setPagina(p)">
+            {{ p }}
+          </button>
+        }
+        <button
+          class="page-btn"
+          (click)="setPagina(paginaActual() + 1)"
+          [disabled]="paginaActual() === totalPaginas()">
+          Siguiente
+        </button>
+      </div>
+    </div>
+  </div>
+
+</div>
